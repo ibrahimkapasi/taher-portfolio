@@ -19,10 +19,10 @@ export function Hero() {
   return (
     <section
       id="top"
-      className="relative isolate min-h-svh overflow-hidden pb-7 pt-28 sm:pt-32 lg:flex lg:min-h-[min(58rem,100svh)] lg:items-center lg:pb-8 lg:pt-28"
+      className="relative isolate min-h-svh overflow-hidden pb-7 pt-28 max-sm:min-h-0 max-sm:pt-24 sm:pt-32 lg:flex lg:min-h-[min(58rem,100svh)] lg:items-center lg:pb-8 lg:pt-28"
       aria-labelledby="hero-title"
     >
-      <Container className="relative flex min-h-[calc(100svh-8.75rem)] flex-col lg:min-h-0">
+      <Container className="relative flex min-h-[calc(100svh-8.75rem)] flex-col max-sm:min-h-0 lg:min-h-0">
         <div className="relative flex-1 lg:min-h-[41rem]">
           <MotionReveal type="fade-in" className="relative z-30 flex items-center gap-3 lg:absolute lg:left-0 lg:top-[3%]">
             <span className="h-px w-10 bg-accent" aria-hidden="true" />
@@ -33,15 +33,15 @@ export function Hero() {
             <HeroTitle />
           </div>
 
-          <div className="relative z-20 -mt-2 min-h-[31rem] sm:-mt-8 sm:min-h-[40rem] lg:absolute lg:inset-y-0 lg:left-[51%] lg:right-[1%] lg:mt-0 lg:min-h-0">
+          <div className="relative z-20 -mt-2 min-h-[31rem] max-sm:mt-3 max-sm:aspect-[4/5] max-sm:min-h-0 sm:-mt-8 sm:min-h-[40rem] lg:absolute lg:inset-y-0 lg:left-[51%] lg:right-[1%] lg:mt-0 lg:min-h-0">
             <HeroVisual />
           </div>
 
           <MotionReveal
             delay={0.45}
-            className="relative z-30 -mt-3 flex items-end gap-3 sm:absolute sm:bottom-[3%] sm:left-0 sm:mt-0 lg:bottom-[4%]"
+            className="relative z-30 -mt-3 flex items-end gap-3 max-sm:mt-3 sm:absolute sm:bottom-[3%] sm:left-0 sm:mt-0 lg:bottom-[4%]"
           >
-            <strong className="font-display text-[clamp(4.5rem,8vw,7.5rem)] font-[850] leading-[0.7] tracking-[-0.08em] text-accent">
+            <strong className="font-display text-[clamp(4.5rem,8vw,7.5rem)] font-[850] leading-[0.7] tracking-[-0.08em] text-accent max-sm:text-[clamp(3.75rem,18vw,4.5rem)]">
               03+
             </strong>
             <span className="mb-0.5 max-w-32 text-xs font-bold uppercase leading-relaxed tracking-[0.1em] sm:mb-1">

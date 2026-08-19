@@ -4,7 +4,6 @@ import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion
 import { useRef } from "react";
 
 import { Section } from "@/components/layout/section";
-import { CountUp } from "@/components/motion/count-up";
 import { MotionReveal } from "@/components/motion/motion-reveal";
 import { Eyebrow } from "@/components/ui/eyebrow";
 
@@ -12,7 +11,8 @@ const viewport = { once: true, amount: 0.3 } as const;
 const ease = [0.22, 1, 0.36, 1] as const;
 
 function Number({ end, suffix = "", decimals = 0, delay = 0 }: { end: number; suffix?: string; decimals?: number; delay?: number }) {
-  return <CountUp end={end} suffix={suffix} decimals={decimals} delay={delay} className="tabular-nums" />;
+  void delay;
+  return <span className="tabular-nums">{end.toLocaleString("en-IN", { minimumFractionDigits: decimals, maximumFractionDigits: decimals })}{suffix}</span>;
 }
 
 function NetworkPaths() {
@@ -23,9 +23,9 @@ function NetworkPaths() {
 
 function ReachCore() {
   const reduceMotion=useReducedMotion();
-  return <motion.article className="relative z-10 mx-auto grid aspect-square w-full max-w-[24rem] place-items-center rounded-full border border-accent/40 bg-[#151614] text-center shadow-[0_0_7rem_rgba(255,90,31,.12)] lg:col-start-2 lg:row-start-2" initial={reduceMotion?false:{opacity:0,scale:.72}} whileInView={{opacity:1,scale:1}} viewport={viewport} transition={{duration:.85,ease}}>
+  return <motion.article className="relative z-10 mx-auto grid aspect-square w-[88%] max-w-[24rem] place-items-center rounded-full border border-accent/40 bg-[#151614] px-5 text-center shadow-[0_0_7rem_rgba(255,90,31,.12)] sm:w-full lg:col-start-2 lg:row-start-2" initial={reduceMotion?false:{opacity:0,scale:.72}} whileInView={{opacity:1,scale:1}} viewport={viewport} transition={{duration:.85,ease}}>
     {[1,2,3].map(ring=><motion.span key={ring} className="absolute rounded-full border border-accent/25" style={{width:`${68+ring*18}%`,aspectRatio:1}} initial={reduceMotion?false:{opacity:0,scale:.55}} whileInView={{opacity:.62-ring*.12,scale:1}} viewport={viewport} transition={{delay:ring*.1,duration:.8,ease}}/>)}
-    <div className="relative"><span className="text-eyebrow text-accent">Reach / Paid Search</span><strong className="mt-4 block font-display text-[clamp(4.5rem,10vw,8.5rem)] font-[850] leading-[.72] tracking-[-.08em] text-on-dark"><Number end={1.93} suffix="M" decimals={2}/></strong><p className="mt-5 font-display text-xl font-bold text-on-dark">Google Ads Impressions</p></div>
+    <div className="relative min-w-0"><span className="text-eyebrow text-accent">Reach / Paid Search</span><strong className="mt-4 block font-display text-[clamp(3.25rem,16vw,8.5rem)] font-[850] leading-[.72] tracking-[-.08em] text-on-dark"><Number end={1.93} suffix="M" decimals={2}/></strong><p className="mt-5 font-display text-base font-bold text-on-dark sm:text-xl">Google Ads Impressions</p></div>
   </motion.article>;
 }
 
@@ -46,7 +46,7 @@ function ConversionNode() {
 
 function PurchaseNode() {
   const reduceMotion=useReducedMotion();
-  return <ImpactNode className="!border-accent bg-accent text-foreground lg:col-start-3 lg:row-start-3" eyebrow="Business outcome" delay={.62} inverted><div className="mb-5 flex items-center justify-between" aria-hidden="true"><motion.span className="grid size-12 place-items-center rounded-full bg-foreground text-2xl text-on-dark" initial={reduceMotion?false:{scale:0,rotate:-20}} whileInView={{scale:1,rotate:0}} viewport={viewport} transition={{delay:.68,type:"spring"}}>✓</motion.span><div className="grid grid-cols-4 gap-1">{Array.from({length:12}).map((_,i)=><motion.i key={i} className="size-2 bg-foreground" initial={{opacity:.15}} whileInView={{opacity:1}} viewport={viewport} transition={{delay:.7+i*.025}}/>)}</div></div><strong className="font-display text-6xl font-[850] tracking-[-.06em]"><Number end={95} delay={620}/></strong><p className="font-display text-lg font-bold">Website Purchases</p></ImpactNode>;
+  return <ImpactNode className="!border-accent !bg-[#20201e] !text-on-dark lg:col-start-3 lg:row-start-3" eyebrow="Business outcome" delay={.62}><div className="mb-5 flex items-center justify-between" aria-hidden="true"><motion.span className="grid size-12 place-items-center rounded-full bg-accent text-2xl text-foreground" initial={reduceMotion?false:{scale:0,rotate:-20}} whileInView={{scale:1,rotate:0}} viewport={viewport} transition={{delay:.68,type:"spring"}}>✓</motion.span><div className="grid grid-cols-4 gap-1">{Array.from({length:12}).map((_,i)=><motion.i key={i} className="size-2 bg-accent" initial={{opacity:.15}} whileInView={{opacity:1}} viewport={viewport} transition={{delay:.7+i*.025}}/>)}</div></div><strong className="font-display text-6xl font-[850] tracking-[-.06em] text-accent"><Number end={95} delay={620}/></strong><p className="font-display text-lg font-bold text-on-dark">Website Purchases</p></ImpactNode>;
 }
 
 function ImpactNode({children,className="",eyebrow,delay,inverted=false}:{children:React.ReactNode;className?:string;eyebrow:string;delay:number;inverted?:boolean}) {

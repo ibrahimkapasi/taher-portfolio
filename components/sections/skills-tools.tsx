@@ -95,7 +95,7 @@ export function SkillsTools() {
             <MotionStaggerItem key={skill.label}>
               <span
                 className={cn(
-                  "group inline-flex max-w-full cursor-default items-center justify-center rounded-full border px-[0.45em] py-[0.2em] text-center font-display font-bold leading-[0.95] tracking-[-0.055em] transition-[background-color,color,border-color] duration-300",
+                  "group inline-flex max-w-full cursor-default items-center justify-center rounded-full border px-[0.45em] py-[0.2em] text-center font-display font-bold leading-[0.95] tracking-[-0.055em] transition-[background-color,color,border-color] duration-300 max-[360px]:px-[0.38em] max-[360px]:text-[1.3rem]",
                   skill.core
                     ? "border-accent bg-accent text-foreground hover:bg-foreground hover:text-on-dark"
                     : "border-border bg-surface hover:border-foreground hover:bg-foreground hover:text-on-dark",

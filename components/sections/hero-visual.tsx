@@ -8,8 +8,8 @@ import { useState } from "react";
 import { Pill } from "@/components/ui/pill";
 
 const labels = [
-  { text: "Performance Marketing", mobileText: "Performance", className: "right-[5%] top-[13%] sm:right-[3%]" },
-  { text: "Social Media", className: "left-0 top-[34%] sm:left-[1%]" },
+  { text: "Performance Marketing", mobileText: "Performance", className: "right-[5%] top-[13%] max-sm:right-0 max-sm:top-[10%] sm:right-[3%]" },
+  { text: "Social Media", className: "left-0 top-[34%] max-sm:top-[31%] sm:left-[1%]" },
   { text: "Paid Ads", className: "bottom-[24%] right-[5%] hidden sm:block sm:right-[2%]" },
   { text: "Brand Growth", className: "bottom-[12%] left-[1%] hidden sm:block" },
 ];
@@ -49,7 +49,7 @@ export function HeroVisual() {
       }}
     >
       <motion.div
-        className="absolute inset-x-[5%] bottom-[5%] aspect-[1/1.08] rounded-[50%] bg-accent sm:inset-x-[9%] lg:inset-x-[3%] lg:bottom-[2%]"
+        className="absolute inset-x-[5%] bottom-[5%] aspect-[1/1.08] rounded-[50%] bg-accent max-sm:inset-x-[8%] max-sm:bottom-[4%] sm:inset-x-[9%] lg:inset-x-[3%] lg:bottom-[2%]"
         initial={shouldReduceMotion ? false : { opacity: 0, scale: 0.82 }}
         animate={{ opacity: 1, scale: 1 }}
         transition={{ delay: 0.18, duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
@@ -66,7 +66,7 @@ export function HeroVisual() {
       />
 
       <motion.div
-        className="absolute inset-x-[2%] bottom-0 top-0 sm:inset-x-[5%] lg:-inset-x-[2%]"
+        className="absolute inset-x-[2%] bottom-0 top-0 max-sm:inset-x-[4%] sm:inset-x-[5%] lg:-inset-x-[2%]"
         initial={shouldReduceMotion ? false : { opacity: 0, clipPath: "inset(100% 0 0 0)" }}
         animate={{ opacity: 1, clipPath: "inset(0% 0 0 0)" }}
         transition={{ delay: 0.28, duration: 0.9, ease: [0.22, 1, 0.36, 1] }}

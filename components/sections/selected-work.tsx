@@ -71,7 +71,7 @@ export function SelectedWork() {
             <Eyebrow className="mb-5 text-accent">Case Study 01 / Social Media</Eyebrow>
             <h2
               id="mcube-heading"
-              className="font-display text-[clamp(2.75rem,13vw,3.5rem)] font-[850] leading-[0.8] tracking-[-0.075em] sm:text-[clamp(3.5rem,9vw,8.5rem)]"
+              className="font-display text-[clamp(2.5rem,12vw,3.5rem)] font-[850] leading-[0.84] tracking-[-0.065em] sm:text-[clamp(3.5rem,9vw,8.5rem)] sm:leading-[0.8] sm:tracking-[-0.075em] lg:whitespace-nowrap lg:text-[clamp(3.5rem,6.4vw,7.25rem)]"
             >
               Mcube<span className="text-accent">Games</span>
             </h2>
@@ -88,7 +88,7 @@ export function SelectedWork() {
           <div className="col-span-12 lg:col-span-5">
             <MotionReveal>
               <Eyebrow className="mb-4 text-accent">The objective</Eyebrow>
-              <h3 className="font-display text-[clamp(3.5rem,7vw,7.5rem)] font-[850] leading-[0.82] tracking-[-0.07em]">
+              <h3 className="font-display text-[clamp(2.75rem,13vw,7.5rem)] font-[850] leading-[0.86] tracking-[-0.06em] sm:leading-[0.82] sm:tracking-[-0.07em]">
                 Social<br />Media<span className="text-accent">.</span>
               </h3>
               <p className="mt-5 max-w-lg text-body text-on-dark/65">

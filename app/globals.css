@@ -40,6 +40,7 @@
 html {
   scroll-behavior: smooth;
   scroll-padding-top: 6rem;
+  overflow-x: clip;
   scrollbar-color: var(--accent) var(--background);
   scrollbar-width: thin;
 }
@@ -54,6 +55,12 @@ body {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
+  overflow-wrap: anywhere;
+}
+
+img,
+svg {
+  max-width: 100%;
 }
 
 ::selection {
@@ -81,6 +88,7 @@ select {
 @layer utilities {
   .site-container {
     width: 100%;
+    min-width: 0;
     max-width: var(--container-max);
     margin-inline: auto;
     padding-inline: var(--gutter);
@@ -207,6 +215,24 @@ select {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+  }
+}
+
+@media (max-width: 39.999rem) {
+  :root {
+    --gutter: clamp(1rem, 5vw, 1.375rem);
+    --section-space: clamp(3.75rem, 16vw, 5rem);
+  }
+
+  .editorial-grid { gap: 1.25rem; }
+  .text-display { font-size: clamp(3rem, 16vw, 4.5rem); }
+  .text-section-heading { font-size: clamp(2.75rem, 14vw, 4.25rem); }
+  .text-metric { font-size: clamp(2.35rem, 12vw, 3.5rem); }
+  .chapter-handoff::before { width: min(6rem, 30vw); }
+  .chapter-handoff::after { left: calc(var(--gutter) + min(6rem, 30vw)); }
+
+  section[id] {
+    scroll-margin-top: 5.5rem;
   }
 }
 
