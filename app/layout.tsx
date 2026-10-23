@@ -1,54 +1,69 @@
-import type { Metadata } from "next";
-import { Archivo, Manrope } from "next/font/google";
+import type { Metadata, Viewport } from "next";
+import { Bricolage_Grotesque, Instrument_Sans } from "next/font/google";
 
-import { SiteShell } from "@/components/layout/site-shell";
-import { Navbar } from "@/components/layout/navbar";
 import { Footer } from "@/components/layout/footer";
+import { Navbar } from "@/components/layout/navbar";
+import { SiteShell } from "@/components/layout/site-shell";
 import { MotionProvider } from "@/components/motion/motion-provider";
 import { productionSiteUrl } from "@/lib/site";
 
 import "./globals.css";
 
-const archivo = Archivo({
-  variable: "--font-archivo",
+const bricolage = Bricolage_Grotesque({
+  variable: "--font-bricolage",
+  subsets: ["latin"],
+  axes: ["opsz", "wdth"],
+  display: "swap",
+});
+
+const instrument = Instrument_Sans({
+  variable: "--font-instrument",
   subsets: ["latin"],
   display: "swap",
 });
 
-const manrope = Manrope({
-  variable: "--font-manrope",
-  subsets: ["latin"],
-  display: "swap",
-});
+const title = "Taher | Influencer Marketing & Meta Ads";
+const description =
+  "Taher plans influencer campaigns and runs Meta and Instagram ads for gaming and e-commerce brands. Digital Marketing Director at McubeGames.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(productionSiteUrl),
   title: {
-    default: "Taher - Digital Marketing Portfolio",
+    default: title,
     template: "%s | Taher",
   },
-  description: "Digital marketing portfolio.",
+  description,
   alternates: {
     canonical: "/",
   },
   openGraph: {
     type: "website",
     url: "/",
-    title: "Taher - Digital Marketing Portfolio",
-    description: "Digital marketing portfolio.",
-    siteName: "Taher - Digital Marketing Portfolio",
+    title,
+    description,
+    siteName: "Taher",
   },
   twitter: {
-    card: "summary",
-    title: "Taher - Digital Marketing Portfolio",
-    description: "Digital marketing portfolio.",
+    card: "summary_large_image",
+    title,
+    description,
   },
+};
+
+export const viewport: Viewport = {
+  themeColor: "#120e1e",
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en">
-      <body className={`${archivo.variable} ${manrope.variable}`}>
+      <body className={`${bricolage.variable} ${instrument.variable}`}>
+        <a
+          href="#main-content"
+          className="fixed left-4 top-4 z-[100] -translate-y-24 rounded-full bg-white px-5 py-3 font-semibold text-ink shadow-lg transition-transform focus-visible:translate-y-0"
+        >
+          Skip to content
+        </a>
         <MotionProvider>
           <Navbar />
           <SiteShell>{children}</SiteShell>

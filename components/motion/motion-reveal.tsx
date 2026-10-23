@@ -1,14 +1,9 @@
 "use client";
 
-import { motion, useReducedMotion } from "framer-motion";
+import { motion } from "framer-motion";
 import type { ReactNode } from "react";
 
-import {
-  reducedReveal,
-  revealTransition,
-  revealVariants,
-  type RevealType,
-} from "@/components/motion/variants";
+import { revealTransition, revealVariants, type RevealType } from "@/components/motion/variants";
 import { cn } from "@/lib/utils";
 
 type MotionRevealProps = Readonly<{
@@ -16,6 +11,7 @@ type MotionRevealProps = Readonly<{
   className?: string;
   delay?: number;
   type?: RevealType;
+  amount?: number;
 }>;
 
 export function MotionReveal({
@@ -23,17 +19,16 @@ export function MotionReveal({
   className,
   delay = 0,
   type = "fade-up",
+  amount = 0.24,
 }: MotionRevealProps) {
-  const shouldReduceMotion = useReducedMotion();
-
   return (
     <motion.div
       className={cn(className)}
-      variants={shouldReduceMotion ? reducedReveal : revealVariants[type]}
+      variants={revealVariants[type]}
       initial="hidden"
       whileInView="visible"
-      viewport={{ once: true, amount: 0.24 }}
-      transition={{ ...revealTransition, delay, duration: type === "image" ? 0.72 : revealTransition.duration }}
+      viewport={{ once: true, amount }}
+      transition={{ ...revealTransition, delay, duration: type === "image" ? 1 : revealTransition.duration }}
     >
       {children}
     </motion.div>

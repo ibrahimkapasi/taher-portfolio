@@ -1,14 +1,9 @@
 "use client";
 
-import { motion, useReducedMotion } from "framer-motion";
+import { motion } from "framer-motion";
 import type { ReactNode } from "react";
 
-import {
-  reducedReveal,
-  revealTransition,
-  revealVariants,
-  staggerVariants,
-} from "@/components/motion/variants";
+import { revealTransition, revealVariants, staggerVariants, type RevealType } from "@/components/motion/variants";
 import { cn } from "@/lib/utils";
 
 type MotionProps = Readonly<{
@@ -16,32 +11,47 @@ type MotionProps = Readonly<{
   className?: string;
 }>;
 
-export function MotionStagger({ children, className }: MotionProps) {
-  const shouldReduceMotion = useReducedMotion();
+const containers = { div: motion.div, ul: motion.ul, ol: motion.ol, dl: motion.dl } as const;
+const items = { div: motion.div, li: motion.li } as const;
+
+export function MotionStagger({
+  children,
+  className,
+  amount = 0.2,
+  as = "div",
+  ...rest
+}: MotionProps & { amount?: number; as?: keyof typeof containers; "aria-label"?: string }) {
+  const Component = containers[as];
 
   return (
-    <motion.div
+    <Component
       className={cn(className)}
-      variants={shouldReduceMotion ? undefined : staggerVariants}
+      variants={staggerVariants}
       initial="hidden"
       whileInView="visible"
-      viewport={{ once: true, amount: 0.2 }}
+      viewport={{ once: true, amount }}
+      {...rest}
     >
       {children}
-    </motion.div>
+    </Component>
   );
 }
 
-export function MotionStaggerItem({ children, className }: MotionProps) {
-  const shouldReduceMotion = useReducedMotion();
+export function MotionStaggerItem({
+  children,
+  className,
+  type = "fade-up",
+  as = "div",
+}: MotionProps & { type?: RevealType; as?: keyof typeof items }) {
+  const Component = items[as];
 
   return (
-    <motion.div
+    <Component
       className={cn(className)}
-      variants={shouldReduceMotion ? reducedReveal : revealVariants["fade-up"]}
+      variants={revealVariants[type]}
       transition={revealTransition}
     >
       {children}
-    </motion.div>
+    </Component>
   );
 }

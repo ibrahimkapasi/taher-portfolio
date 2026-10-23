@@ -1,167 +1,151 @@
-import { Section } from "@/components/layout/section";
 import { MotionReveal } from "@/components/motion/motion-reveal";
 import { MotionStagger, MotionStaggerItem } from "@/components/motion/motion-stagger";
-import { PortraitSwap } from "@/components/sections/portrait-swap";
-import { Divider } from "@/components/ui/divider";
-import { Eyebrow } from "@/components/ui/eyebrow";
-import { SectionHeading } from "@/components/ui/section-heading";
+import { Period } from "@/components/ui/period";
 import { cn } from "@/lib/utils";
 
-const expertise = [
-  { label: "Performance Marketing", size: "text-[clamp(1.65rem,4.5vw,4.4rem)]", core: true },
-  { label: "Google Ads", size: "text-[clamp(1.5rem,3.5vw,3.4rem)]", core: true },
-  { label: "Meta Ads", size: "text-[clamp(1.55rem,3.8vw,3.7rem)]", core: true },
-  { label: "Social Media Strategy", size: "text-[clamp(1.3rem,2.7vw,2.65rem)]" },
-  { label: "Analytics", size: "text-[clamp(1.25rem,2.3vw,2.25rem)]" },
-  { label: "E-commerce Management", size: "text-[clamp(1.3rem,2.6vw,2.5rem)]" },
-  { label: "Website Management", size: "text-[clamp(1.25rem,2.4vw,2.35rem)]" },
-  { label: "Content & Branding", size: "text-[clamp(1.3rem,2.5vw,2.45rem)]" },
-  { label: "Campaign Strategy", size: "text-[clamp(1.25rem,2.4vw,2.35rem)]" },
+type Tone = "creator" | "paid" | "core" | "plain";
+
+const skills: { label: string; tone: Tone }[] = [
+  { label: "Influencer Marketing", tone: "creator" },
+  { label: "Meta Ads", tone: "paid" },
+  { label: "Instagram Ads", tone: "paid" },
+  { label: "Performance Marketing", tone: "core" },
+  { label: "Google Ads", tone: "paid" },
+  { label: "Social Media Strategy", tone: "plain" },
+  { label: "Content & Branding", tone: "plain" },
+  { label: "Campaign Strategy", tone: "plain" },
+  { label: "Analytics", tone: "plain" },
+  { label: "E-commerce Management", tone: "plain" },
+  { label: "Website Management", tone: "plain" },
 ];
 
-const toolGroups = [
+const skillStyles: Record<Tone, string> = {
+  creator: "bg-accent text-ink text-[clamp(1.6rem,3.6vw,3.25rem)]",
+  paid: "bg-ink text-paper text-[clamp(1.5rem,3.2vw,2.9rem)]",
+  core: "border-2 border-ink bg-transparent text-ink text-[clamp(1.5rem,3.2vw,2.9rem)]",
+  plain: "border border-ink/15 bg-white text-ink text-[clamp(1.2rem,2.2vw,1.9rem)]",
+};
+
+type AppTone = "paid" | "creator" | "data" | "web";
+
+const toolGroups: { title: string; tools: [string, string, AppTone][] }[] = [
   {
-    number: "01",
-    title: "Analytics & Tracking",
+    title: "Analytics and tracking",
     tools: [
-      ["GA4", "Google Analytics 4"],
-      ["GSC", "Google Search Console"],
-      ["GTM", "Google Tag Manager"],
-      ["MP", "Meta Pixel"],
-      ["UTM", "UTM Tracking"],
+      ["GA4", "Google Analytics 4", "data"],
+      ["GSC", "Search Console", "data"],
+      ["GTM", "Tag Manager", "data"],
+      ["MP", "Meta Pixel", "data"],
+      ["UTM", "UTM Tracking", "data"],
     ],
   },
   {
-    number: "02",
-    title: "Advertising Platforms",
+    title: "Advertising",
     tools: [
-      ["G", "Google Ads"],
-      ["M", "Meta Ads Manager"],
+      ["G", "Google Ads", "paid"],
+      ["M", "Meta Ads Manager", "paid"],
     ],
   },
   {
-    number: "03",
-    title: "Website & SEO",
+    title: "Social and creators",
     tools: [
-      ["W", "WordPress"],
-      ["S", "Shopify"],
-      ["SEO", "SEO"],
+      ["M", "Meta Business Suite", "creator"],
+      ["CP", "Content Planning", "creator"],
+      ["CR", "Creator Outreach", "creator"],
+      ["@", "Email Marketing", "creator"],
     ],
   },
   {
-    number: "04",
+    title: "Website and SEO",
+    tools: [
+      ["W", "WordPress", "web"],
+      ["S", "Shopify", "web"],
+      ["SEO", "SEO", "web"],
+    ],
+  },
+  {
     title: "E-commerce",
     tools: [
-      ["a", "Amazon Seller Central"],
-      ["F", "Flipkart Seller Hub"],
-    ],
-  },
-  {
-    number: "05",
-    title: "Social Media & Marketing",
-    tools: [
-      ["M", "Meta Business Suite"],
-      ["CP", "Content Planning"],
-      ["@", "Email Marketing"],
+      ["a", "Amazon Seller Central", "web"],
+      ["F", "Flipkart Seller Hub", "web"],
     ],
   },
 ];
+
+const appStyles: Record<AppTone, string> = {
+  paid: "bg-ink text-paper",
+  creator: "bg-accent text-ink",
+  data: "bg-accent-soft text-ink",
+  web: "bg-paper text-ink ring-1 ring-inset ring-ink/10",
+};
 
 export function SkillsTools() {
   return (
-    <Section id="skills" className="relative overflow-hidden !py-[clamp(4.5rem,9vw,9rem)]" aria-labelledby="skills-heading">
-      <div className="grid items-end gap-6 sm:grid-cols-12">
-        <MotionReveal type="fade-in" className="sm:col-span-3">
-          <Eyebrow className="mb-3">02 / Capabilities</Eyebrow>
-          <p className="max-w-48 text-sm leading-relaxed text-muted">
-            Strategy, execution and the platforms behind the work.
-          </p>
-        </MotionReveal>
-        <MotionReveal className="sm:col-span-9">
-          <SectionHeading
-            id="skills-heading"
-            className="text-[clamp(4.5rem,13vw,11rem)] leading-[0.75]"
-          >
-            Skills<span className="text-accent">.</span>
-          </SectionHeading>
-        </MotionReveal>
-      </div>
+    <section id="skills" aria-labelledby="skills-heading" className="section-y relative overflow-hidden bg-paper text-ink">
+      <div className="site-container">
+        <div className="grid gap-8 lg:grid-cols-12 lg:items-end">
+          <MotionReveal className="lg:col-span-7">
+            <h2 id="skills-heading" className="t-h2">
+              The toolkit<Period />
+            </h2>
+          </MotionReveal>
+          <MotionReveal delay={0.1} className="lg:col-span-5 lg:pb-2">
+            <p className="t-dek text-muted">The skills behind the campaigns, and the platforms they run on.</p>
+          </MotionReveal>
+        </div>
 
-      <Divider className="my-[clamp(2rem,4.5vw,4rem)]" />
+        <MotionStagger as="ul" className="mt-12 flex flex-wrap gap-2.5 sm:gap-3" aria-label="Skills">
+          {skills.map((skill) => (
+            <MotionStaggerItem
+              key={skill.label}
+              as="li"
+              type="scale"
+              className={cn(
+                "rounded-full px-[0.6em] py-[0.25em] font-display font-extrabold leading-[1.05] tracking-[-0.03em] [font-variation-settings:'wdth'_82]",
+                skillStyles[skill.tone],
+              )}
+            >
+              {skill.label}
+            </MotionStaggerItem>
+          ))}
+        </MotionStagger>
 
-      <div className="grid gap-9 lg:grid-cols-12 lg:items-center">
-        <MotionStagger className="flex flex-wrap content-center items-center gap-x-2.5 gap-y-2.5 sm:gap-x-3 lg:col-span-8">
-          {expertise.map((skill) => (
-            <MotionStaggerItem key={skill.label}>
-              <span
+        <div className="mt-24">
+          <MotionReveal>
+            <h3 className="t-h3">Tools on the home screen</h3>
+          </MotionReveal>
+          <MotionStagger as="ul" className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-6" amount={0.1}>
+            {toolGroups.map((group, index) => (
+              <MotionStaggerItem
+                key={group.title}
+                as="li"
                 className={cn(
-                  "group inline-flex max-w-full cursor-default items-center justify-center rounded-full border px-[0.45em] py-[0.2em] text-center font-display font-bold leading-[0.95] tracking-[-0.055em] transition-[background-color,color,border-color] duration-300 max-[360px]:px-[0.38em] max-[360px]:text-[1.3rem]",
-                  skill.core
-                    ? "border-accent bg-accent text-foreground hover:bg-foreground hover:text-on-dark"
-                    : "border-border bg-surface hover:border-foreground hover:bg-foreground hover:text-on-dark",
-                  skill.size,
+                  "rounded-[1.75rem] bg-white p-5 shadow-[0_1rem_2.5rem_rgb(23_23_21/0.06)] sm:p-6",
+                  index < 2 ? "lg:col-span-3" : "lg:col-span-2",
                 )}
               >
-                <span className="min-w-0">{skill.label}</span>
-                <span
-                  className="ml-[0.28em] size-[0.14em] shrink-0 rounded-full bg-current opacity-60"
-                  aria-hidden="true"
-                />
-              </span>
-            </MotionStaggerItem>
-          ))}
-        </MotionStagger>
-
-        <div className="lg:col-span-4 lg:pl-4">
-          <div className="mx-auto w-full max-w-[26rem] lg:rotate-[1deg]">
-            <PortraitSwap />
-          </div>
+                <p className="font-display text-[1.2rem] font-bold tracking-[-0.02em]">{group.title}</p>
+                <ul className="mt-5 grid grid-cols-3 gap-x-2 gap-y-5 sm:grid-cols-4 lg:grid-cols-[repeat(auto-fill,minmax(4.75rem,1fr))]" aria-label={`${group.title} tools`}>
+                  {group.tools.map(([mark, name, tone]) => (
+                    <li key={name} className="flex flex-col items-center gap-2 text-center">
+                      <span
+                        className={cn(
+                          "grid size-14 place-items-center rounded-[1.1rem] font-display text-[0.95rem] font-extrabold tracking-[-0.02em] shadow-[0_0.5rem_1rem_rgb(23_23_21/0.08)]",
+                          appStyles[tone],
+                        )}
+                        aria-hidden="true"
+                      >
+                        {mark}
+                      </span>
+                      <span className="text-[0.75rem] font-medium leading-tight text-muted">{name}</span>
+                    </li>
+                  ))}
+                </ul>
+              </MotionStaggerItem>
+            ))}
+          </MotionStagger>
         </div>
       </div>
-
-      <div id="tools" className="pt-[clamp(5rem,10vw,9.5rem)]" aria-labelledby="tools-heading">
-        <div className="editorial-grid items-end">
-          <MotionReveal className="col-span-12 md:col-span-7">
-            <SectionHeading id="tools-heading">
-              Tools<span className="text-accent">.</span>
-            </SectionHeading>
-          </MotionReveal>
-          <MotionReveal delay={0.12} className="col-span-12 md:col-span-4 md:col-start-9">
-            <p className="copy-width text-body text-muted">
-              The analytics, advertising, commerce and publishing platforms used across the work.
-            </p>
-          </MotionReveal>
-        </div>
-
-        <MotionStagger className="mt-[clamp(2.25rem,5vw,4.25rem)] border-t border-border">
-          {toolGroups.map((group) => (
-            <MotionStaggerItem
-              key={group.title}
-              className="grid gap-5 border-b border-border py-6 sm:grid-cols-12 sm:items-start sm:py-8"
-            >
-              <div className="flex items-baseline gap-4 sm:col-span-4">
-                <span className="font-display text-sm font-bold text-accent">{group.number}</span>
-                <h3 className="font-display text-xl font-bold tracking-[-0.035em] sm:text-2xl">
-                  {group.title}
-                </h3>
-              </div>
-              <ul className="flex flex-wrap gap-3 sm:col-span-8" aria-label={`${group.title} tools`}>
-                {group.tools.map(([mark, name]) => (
-                  <li
-                    key={name}
-                    className="group flex min-h-14 items-center gap-3 rounded-full border border-border bg-surface py-2 pl-2 pr-4 transition-[border-color,background-color] duration-300 hover:border-foreground hover:bg-background"
-                  >
-                    <span className="grid size-10 shrink-0 place-items-center rounded-full bg-foreground font-display text-[0.65rem] font-extrabold tracking-[-0.04em] text-on-dark transition-colors duration-300 group-hover:bg-accent group-hover:text-foreground">
-                      {mark}
-                    </span>
-                    <span className="text-sm font-bold leading-tight">{name}</span>
-                  </li>
-                ))}
-              </ul>
-            </MotionStaggerItem>
-          ))}
-        </MotionStagger>
-      </div>
-    </Section>
+    </section>
   );
 }
